@@ -83,28 +83,29 @@ const AdminDashboard = ({ onLogout }: Props) => {
   );
 
   return (
-    <section className="card dashboard">
-      <div className="dashboard-header">
-        <div>
-          <p className="eyebrow">Admin view</p>
-          <h2>Incoming requests</h2>
-          <p className="subtitle">Approve with a custom note and instant email.</p>
+    <div className="admin-dashboard-full">
+      <section className="card dashboard-full">
+        <div className="dashboard-header">
+          <div>
+            <p className="eyebrow">Admin Dashboard</p>
+            <h2>Incoming Requests</h2>
+            <p className="subtitle">Approve with a custom note and instant email.</p>
+          </div>
+          <div className="controls">
+            <select value={filter} onChange={(e) => setFilter(e.target.value as any)}>
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button className="ghost" onClick={load} disabled={loading}>
+              Refresh
+            </button>
+            <button className="ghost" onClick={onLogout}>
+              Logout
+            </button>
+          </div>
         </div>
-        <div className="controls">
-          <select value={filter} onChange={(e) => setFilter(e.target.value as any)}>
-            <option value="all">All</option>
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-            <option value="rejected">Rejected</option>
-          </select>
-          <button className="ghost" onClick={load} disabled={loading}>
-            Refresh
-          </button>
-          <button className="ghost" onClick={onLogout}>
-            Logout
-          </button>
-        </div>
-      </div>
 
       {loading ? (
         <p>Loading...</p>
@@ -141,17 +142,18 @@ const AdminDashboard = ({ onLogout }: Props) => {
         </div>
       )}
 
-      {modalState && (
-        <ActionModal
-          type={modalState.type}
-          request={modalState.request}
-          onClose={() => setModalState(null)}
-          onApprove={handleApprove}
-          onReject={handleReject}
-          saving={saving}
-        />
-      )}
-    </section>
+        {modalState && (
+          <ActionModal
+            type={modalState.type}
+            request={modalState.request}
+            onClose={() => setModalState(null)}
+            onApprove={handleApprove}
+            onReject={handleReject}
+            saving={saving}
+          />
+        )}
+      </section>
+    </div>
   );
 };
 

@@ -32,29 +32,32 @@ const AdminLogin = ({ onLogin }: Props) => {
   };
 
   return (
-    <section className="card form-card">
-      <div className="form-header">
-        <div>
-          <p className="eyebrow">Admin</p>
-          <h2>CEO dashboard login</h2>
+    <div className="admin-login-full">
+      <section className="card form-card-full">
+        <div className="form-header">
+          <div>
+            <p className="eyebrow">Admin</p>
+            <h2>ExceLink Dashboard Login</h2>
+            <p className="subtitle">Sign in to manage connection requests</p>
+          </div>
         </div>
-      </div>
-      <form className="form-grid" onSubmit={handleSubmit(onSubmit)}>
-        <div className="field">
-          <label>Email</label>
-          <input placeholder="admin@ceo.com" {...register('email', { required: true })} />
-        </div>
-        <div className="field">
-          <label>Password</label>
-          <input type="password" placeholder="••••••" {...register('password', { required: true })} />
-        </div>
-        <div className="actions">
-          <button className="primary" type="submit" disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign in'}
-          </button>
-        </div>
-      </form>
-    </section>
+        <form className="form-grid" onSubmit={handleSubmit(onSubmit)}>
+          <div className="field">
+            <label>Email</label>
+            <input placeholder="admin@ceo.com" {...register('email', { required: true })} />
+          </div>
+          <div className="field">
+            <label>Password</label>
+            <input type="password" placeholder="••••••" {...register('password', { required: true })} />
+          </div>
+          <div className="actions">
+            <button className="primary" type="submit" disabled={loading}>
+              {loading ? 'Signing in...' : 'Sign in'}
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
   );
 };
 

@@ -20,8 +20,13 @@ type FormValues = z.infer<typeof schema>;
 
 const formatDate = (date: Date) => date.toISOString().split('T')[0];
 
-const ConnectForm = () => {
+interface ConnectFormProps {
+  onClose?: () => void;
+}
+
+const ConnectForm = ({ onClose }: ConnectFormProps) => {
   const [submitting, setSubmitting] = useState(false);
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const {
     register,
     handleSubmit,
@@ -41,8 +46,12 @@ const ConnectForm = () => {
         ...values,
         preferredDate: formatDate(values.preferredDate),
       });
-      toast.success('Request submitted! We will email you after review.');
+      setShowSuccessPopup(true);
       reset();
+      setTimeout(() => {
+        setShowSuccessPopup(false);
+        if (onClose) onClose();
+      }, 2000);
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'Could not submit request.');
     } finally {
@@ -51,60 +60,75 @@ const ConnectForm = () => {
   };
 
   return (
-    <section className="card form-card" id="connect-form">
-      <div className="form-header">
-        <div>
-          <p className="eyebrow">Request a connection</p>
-          <h2>Tell us how the CEO can help</h2>
-          <p className="subtitle">Every field has smart validation with custom errors.</p>
+    <>
+      {showSuccessPopup && (
+        <div className="success-popup">
+          <div className="success-content">
+            <div className="success-icon">✓</div>
+            <h3>Submitted Successfully!</h3>
+            <p>Your request has been received. We will email you after review.</p>
+          </div>
         </div>
-      </div>
-
-      <form className="form-grid" onSubmit={handleSubmit(onSubmit)}>
-        <div className="field">
-          <label>Name</label>
-          <input placeholder="Your full name" {...register('name')} />
-          {errors.name && <span className="error">{errors.name.message}</span>}
-        </div>
-
-        <div className="field">
-          <label>Email</label>
-          <input placeholder="you@example.com" {...register('email')} />
-          {errors.email && <span className="error">{errors.email.message}</span>}
-        </div>
-
-        <div className="field full">
-          <label>Reason to connect</label>
-          <textarea rows={4} placeholder="Share context, agenda, or key question" {...register('reason')} />
-          {errors.reason && <span className="error">{errors.reason.message}</span>}
+      )}
+      <section className="card form-card-modal" id="connect-form">
+        <div className="form-header">
+          <div>
+            <p className="eyebrow">Request a connection</p>
+            <h2>Tell us how we can help</h2>
+          </div>
+          {onClose && (
+            <button className="close-btn" onClick={onClose} aria-label="Close form">
+              ×
+            </button>
+          )}
         </div>
 
-        <div className="field">
-          <label>Preferred date</label>
-          <DatePicker
-            selected={watch('preferredDate')}
-            onChange={(date) => setValue('preferredDate', date as Date)}
-            minDate={new Date()}
-            placeholderText="Pick a date"
-            className="input-like"
-          />
-          {errors.preferredDate && <span className="error">{errors.preferredDate.message as string}</span>}
-        </div>
+        <form className="form-grid" onSubmit={handleSubmit(onSubmit)}>
+          <div className="field">
+            <label>Name</label>
+            <input placeholder="Your full name" {...register('name')} />
+            {errors.name && <span className="error">{errors.name.message}</span>}
+          </div>
 
-        <div className="field">
-          <label>Preferred time</label>
-          <input type="time" {...register('preferredTime')} />
-          {errors.preferredTime && <span className="error">{errors.preferredTime.message}</span>}
-        </div>
+          <div className="field">
+            <label>Email</label>
+            <input placeholder="you@example.com" {...register('email')} />
+            {errors.email && <span className="error">{errors.email.message}</span>}
+          </div>
 
-        <div className="actions">
-          <button className="primary" type="submit" disabled={submitting}>
-            {submitting ? 'Sending...' : 'Submit request'}
-          </button>
-          <p className="hint">You will receive an email when the CEO responds.</p>
-        </div>
-      </form>
-    </section>
+          <div className="field full">
+            <label>Reason to connect</label>
+            <textarea rows={4} placeholder="Share context, agenda, or key question" {...register('reason')} />
+            {errors.reason && <span className="error">{errors.reason.message}</span>}
+          </div>
+
+          <div className="field">
+            <label>Preferred date</label>
+            <DatePicker
+              selected={watch('preferredDate')}
+              onChange={(date) => setValue('preferredDate', date as Date)}
+              minDate={new Date()}
+              placeholderText="Pick a date"
+              className="input-like"
+            />
+            {errors.preferredDate && <span className="error">{errors.preferredDate.message as string}</span>}
+          </div>
+
+          <div className="field">
+            <label>Preferred time</label>
+            <input type="time" {...register('preferredTime')} />
+            {errors.preferredTime && <span className="error">{errors.preferredTime.message}</span>}
+          </div>
+
+          <div className="actions">
+            <button className="primary" type="submit" disabled={submitting}>
+              {submitting ? 'Sending...' : 'Submit request'}
+            </button>
+            <p className="hint">You will receive an email when we respond.</p>
+          </div>
+        </form>
+      </section>
+    </>
   );
 };
 

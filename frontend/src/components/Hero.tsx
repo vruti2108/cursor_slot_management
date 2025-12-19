@@ -6,21 +6,21 @@ interface HeroProps {
 
 const Hero = ({ onCtaClick }: HeroProps) => {
   return (
-    <section className="hero card">
-      <div className="hero-content">
-        <div>
-          <p className="eyebrow">CEO Connect</p>
+    <section className="hero-full">
+      <div className="hero-content-full">
+        <div className="hero-main">
+          <p className="eyebrow">ExceLink</p>
           <h1>
-            Make meaningful connections
-            <span className="gradient"> with confidence.</span>
+            Connect with excellence
+            <span className="gradient"> seamlessly.</span>
           </h1>
           <p className="subtitle">
-            Request time with the CEO, track status, and receive tailored responses — all in a clean,
+            Request time with leadership, track status, and receive tailored responses — all in a clean,
             responsive experience.
           </p>
           <div className="hero-actions">
             <button className="primary" onClick={onCtaClick}>
-              Connect with CEO
+              Connect Now
             </button>
             <span className="hint">Fast approval • Custom messages • Email updates</span>
           </div>

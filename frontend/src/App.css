@@ -2,17 +2,41 @@
   min-height: 100vh;
 }
 
+.full-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.home-screen {
+  position: relative;
+}
+
+.admin-screen {
+  position: relative;
+}
+
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .brand {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.01em;
+  background: linear-gradient(120deg, #2563eb, #0ea5e9);
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 .nav-actions {
@@ -23,4 +47,32 @@
 .ghost.active {
   border-color: #2563eb;
   color: #2563eb;
+  background: #eff6ff;
+}
+
+.form-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 16px;
+  }
+  
+  .brand {
+    font-size: 20px;
+  }
+  
+  .form-overlay {
+    padding: 10px;
+  }
 }

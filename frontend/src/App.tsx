@@ -12,6 +12,7 @@ type View = 'home' | 'admin';
 function App() {
   const [view, setView] = useState<View>('home');
   const [token, setToken] = useState<string | null>(localStorage.getItem('adminToken'));
+  const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
     if (token) setView('admin');
@@ -21,44 +22,66 @@ function App() {
     localStorage.removeItem('adminToken');
     setToken(null);
     setView('home');
+    setShowForm(false);
   };
 
   const handleCta = () => {
+    setShowForm(true);
+  };
+
+  const handleAdminClick = () => {
+    setView('admin');
+    setShowForm(false);
+  };
+
+  const handleHomeClick = () => {
     setView('home');
-    setTimeout(() => {
-      document.getElementById('connect-form')?.scrollIntoView({ behavior: 'smooth' });
-    }, 20);
+    setShowForm(false);
   };
 
   return (
     <>
-      <div className="container">
-        <header className="topbar">
-          <div className="brand">CEO Connect</div>
-          <div className="nav-actions">
-            <button className={`ghost ${view === 'home' ? 'active' : ''}`} onClick={() => setView('home')}>
-              Home
-            </button>
-            <button className={`ghost ${view === 'admin' ? 'active' : ''}`} onClick={() => setView('admin')}>
-              Admin
-            </button>
-          </div>
-        </header>
-
-        <Hero onCtaClick={handleCta} />
-        <ConnectForm />
-
-        {view === 'admin' && (
-          <>
-            {token ? (
-              <AdminDashboard onLogout={handleLogout} />
-            ) : (
-              <AdminLogin onLogin={(t) => setToken(t)} />
-            )}
-          </>
-        )}
-      </div>
-      <ToastContainer position="top-right" />
+      {view === 'home' ? (
+        <div className="full-screen home-screen">
+          <header className="topbar">
+            <div className="brand">ExceLink</div>
+            <div className="nav-actions">
+              <button className={`ghost active`} onClick={handleHomeClick}>
+                Home
+              </button>
+              <button className="ghost" onClick={handleAdminClick}>
+                Admin
+              </button>
+            </div>
+          </header>
+          <Hero onCtaClick={handleCta} />
+          {showForm && (
+            <div className="form-overlay">
+              <ConnectForm onClose={() => setShowForm(false)} />
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="full-screen admin-screen">
+          <header className="topbar">
+            <div className="brand">ExceLink</div>
+            <div className="nav-actions">
+              <button className="ghost" onClick={handleHomeClick}>
+                Home
+              </button>
+              <button className={`ghost active`} onClick={handleAdminClick}>
+                Admin
+              </button>
+            </div>
+          </header>
+          {token ? (
+            <AdminDashboard onLogout={handleLogout} />
+          ) : (
+            <AdminLogin onLogin={(t) => setToken(t)} />
+          )}
+        </div>
+      )}
+      <ToastContainer position="top-center" />
     </>
   );
 }

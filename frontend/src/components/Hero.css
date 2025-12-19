@@ -1,0 +1,120 @@
+.hero {
+  padding: 48px;
+  margin: 48px 0 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 10%, rgba(59, 130, 246, 0.08), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.08), transparent 30%);
+  pointer-events: none;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #ebf5ff;
+  color: #2563eb;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.eyebrow::before {
+  content: '•';
+  color: #2563eb;
+}
+
+h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #2563eb, #14b8a6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: #475569;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.primary {
+  background: linear-gradient(120deg, #2563eb, #0ea5e9);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, translate 0.15s ease;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(14, 165, 233, 0.3);
+}
+
+.hint {
+  color: #475569;
+  font-size: 14px;
+}
+
+.hero-badge {
+  padding: 20px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #0ea5e9, #2563eb);
+  color: white;
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.2);
+}
+
+.hero-badge h3 {
+  margin: 8px 0;
+}
+
+.hero-badge .small {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    padding: 32px;
+  }
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

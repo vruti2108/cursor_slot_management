@@ -2,6 +2,12 @@
 
 Admin can review and approve connect requests; users submit a simple form. Approval sends a custom email via SMTP.
 
+## 🚀 First Time Setup?
+
+**👉 [Follow the complete setup guide →](SETUP.md)**
+
+The setup guide includes step-by-step instructions, prerequisites, troubleshooting, and verification steps to ensure zero errors when cloning and running the project.
+
 ## Stack
 - Backend: Express + MongoDB + TypeScript, Nodemailer (SMTP)
 - Frontend: React (Vite + TS), react-hook-form + zod, React DatePicker, Toast notifications
